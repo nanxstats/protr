@@ -5,6 +5,9 @@
 #' (\url{https://www.genome.jp/ftp/db/community/aaindex/old/ver9.1/aaindex1})
 #' as of November, 2012 (data last modified on 2006-08-14).
 #'
+#' One value differs from version 9.1: \code{D} of \code{MONM990201} is 1.5,
+#' as in the current AAindex1 file (version 9.1 has 15).
+#'
 #' With this dataset, users can investigate each property's accession number
 #' and other details. See \url{https://www.genome.jp/aaindex/}
 #' for more information.
