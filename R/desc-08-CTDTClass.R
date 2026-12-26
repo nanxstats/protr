@@ -98,7 +98,13 @@ extractCTDTClass <- function(x, aagroup1, aagroup2, aagroup3) {
   # Combine single amino acids by a 2-length step
 
   for (i in 1L:propnum) G[[i]] <- paste(G[[i]][-n], G[[i]][-1], sep = "")
-  G <- lapply(G, as.factor)
+  G <- lapply(G, function(g) {
+    factor(g, levels = c(
+      "G1G2", "G2G1", "G1G3",
+      "G3G1", "G2G3", "G3G2",
+      "G1G1", "G2G2", "G3G3"
+    ))
+  })
 
   GSummary <- lapply(G, summary)
 

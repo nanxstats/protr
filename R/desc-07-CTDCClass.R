@@ -93,9 +93,9 @@ extractCTDCClass <- function(x, aagroup1, aagroup2, aagroup3) {
     try(G[[i]][which(xSplitted %in% aagroup3[[i]])] <- "G3")
   }
 
-  G <- lapply(G, as.factor)
+  G <- lapply(G, function(g) factor(g, levels = c("G1", "G2", "G3")))
 
-  CTDC <- unlist(lapply(G, summary)) / n
+  CTDC <- unlist(lapply(G, function(g) summary(g)[c("G1", "G2", "G3")])) / n
   names(CTDC) <- paste(
     "prop", rep(1L:propnum, each = 3L), ".", names(CTDC),
     sep = ""

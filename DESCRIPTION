@@ -30,5 +30,6 @@ Suggests:
     GOSemSim,
     foreach,
     doParallel,
-    org.Hs.eg.db
+    org.Hs.eg.db,
+    testthat
 RoxygenNote: 7.3.2

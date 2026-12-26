@@ -100,13 +100,19 @@ extractCTDDClass <- function(x, aagroup1, aagroup2, aagroup3) {
   D <- vector("list", propnum)
   for (i in 1L:propnum) D[[i]] <- matrix(ncol = 5L, nrow = 3L)
 
-  for (i in 1:propnum) {
-    inds <- which(G[[i]] == "G1")
-    D[[i]][1, ] <- (inds[c(1, floor(length(inds) * c(0.25, 0.5, 0.75)), length(inds))]) * 100 / n
-    inds <- which(G[[i]] == "G2")
-    D[[i]][2, ] <- (inds[c(1, floor(length(inds) * c(0.25, 0.5, 0.75)), length(inds))]) * 100 / n
-    inds <- which(G[[i]] == "G3")
-    D[[i]][3, ] <- (inds[c(1, floor(length(inds) * c(0.25, 0.5, 0.75)), length(inds))]) * 100 / n
+  for (i in 1L:propnum) {
+    for (j in 1L:3L) {
+      inds <- which(G[[i]] == paste0("G", j))
+      quartiles <- floor(length(inds) * c(0.25, 0.5, 0.75))
+
+      quartiles[which(quartiles <= 0)] <- 1
+
+      D[[i]][j, ] <- if (length(inds) > 0) {
+        (inds[c(1, quartiles, length(inds))]) * 100 / n
+      } else {
+        0
+      }
+    }
   }
 
   D <- do.call(rbind, D)
