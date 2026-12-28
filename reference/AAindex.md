@@ -1,8 +1,8 @@
 # AAindex Data of 544 Physicochemical and Biological Properties for 20 Amino Acids
 
 The data was extracted from the AAindex1 database ver 9.1
-(<https://www.genome.jp/ftp/db/community/aaindex/old/ver9.1/aaindex1>)
-as of November, 2012 (data last modified on 2006-08-14).
+(<https://www.genome.jp/ftp/db/community/aaindex/old/ver9.1/aaindex1>,
+data last modified on 2014-03-07).
 
 ## Details
 

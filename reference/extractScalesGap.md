@@ -73,8 +73,8 @@ data(AAindex)
 AAidxmat <- t(na.omit(as.matrix(AAindex[, 7:26])))
 scales <- extractScalesGap(x, propmat = AAidxmat, pc = 5, lag = 7, silent = FALSE)
 #> Summary of the first 5 principal components: 
-#>                             PC1      PC2      PC3      PC4     PC5
-#> Standard deviation     12.38381 10.73268 7.742507 6.802462 5.22316
-#> Proportion of Variance  0.28881  0.21693 0.112890 0.087140 0.05138
-#> Cumulative Proportion   0.28881  0.50574 0.618640 0.705780 0.75716
+#>                             PC1      PC2      PC3      PC4      PC5
+#> Standard deviation     12.39277 10.74914 7.742999 6.812746 5.223301
+#> Proportion of Variance  0.28923  0.21760 0.112910 0.087410 0.051380
+#> Cumulative Proportion   0.28923  0.50683 0.619730 0.707140 0.758520
 ```

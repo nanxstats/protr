@@ -73,7 +73,7 @@ AAidxmat <- t(na.omit(as.matrix(AAindex[, 7:26])))
 scales <- extractScales(x, propmat = AAidxmat, pc = 5, lag = 7, silent = FALSE)
 #> Summary of the first 5 principal components: 
 #>                             PC1      PC2      PC3      PC4      PC5
-#> Standard deviation     13.71695 8.924017 7.698803 6.110576 5.413655
-#> Proportion of Variance  0.35434 0.149980 0.111620 0.070320 0.055190
-#> Cumulative Proportion   0.35434 0.504320 0.615940 0.686260 0.741450
+#> Standard deviation     13.73554 8.926659 7.708789 6.110692 5.407224
+#> Proportion of Variance  0.35530 0.150070 0.111910 0.070320 0.055060
+#> Cumulative Proportion   0.35530 0.505370 0.617280 0.687600 0.742660
 ```
