@@ -1,0 +1,374 @@
+# Normalized Moreau-Broto Autocorrelation Descriptor
+
+This function calculates the normalized Moreau-Broto autocorrelation
+descriptor (dim: `length(props) * nlag`).
+
+## Usage
+
+``` r
+extractMoreauBroto(
+  x,
+  props = c("CIDH920105", "BHAR880101", "CHAM820101", "CHAM820102", "CHOC760101",
+    "BIGC670101", "CHAM810101", "DAYM780201"),
+  nlag = 30L,
+  customprops = NULL
+)
+```
+
+## Arguments
+
+- x:
+
+  A character vector, as the input protein sequence.
+
+- props:
+
+  A character vector, specifying the Accession Number of the target
+  properties. 8 properties are used by default, as listed below:
+
+  AccNo. CIDH920105
+
+  :   Normalized average hydrophobicity scales (Cid et al., 1992)
+
+  AccNo. BHAR880101
+
+  :   Average flexibility indices (Bhaskaran-Ponnuswamy, 1988)
+
+  AccNo. CHAM820101
+
+  :   Polarizability parameter (Charton-Charton, 1982)
+
+  AccNo. CHAM820102
+
+  :   Free energy of solution in water, kcal/mole (Charton-Charton,
+      1982)
+
+  AccNo. CHOC760101
+
+  :   Residue accessible surface area in tripeptide (Chothia, 1976)
+
+  AccNo. BIGC670101
+
+  :   Residue volume (Bigelow, 1967)
+
+  AccNo. CHAM810101
+
+  :   Steric parameter (Charton, 1981)
+
+  AccNo. DAYM780201
+
+  :   Relative mutability (Dayhoff et al., 1978b)
+
+- nlag:
+
+  Maximum value of the lag parameter. Default is `30`.
+
+- customprops:
+
+  A `n x 21` named data frame contains `n` customized property. Each row
+  contains one property. The column order for different amino acid types
+  is `'AccNo'`, `'A'`, `'R'`, `'N'`, `'D'`, `'C'`, `'E'`, `'Q'`, `'G'`,
+  `'H'`, `'I'`, `'L'`, `'K'`, `'M'`, `'F'`, `'P'`, `'S'`, `'T'`, `'W'`,
+  `'Y'`, `'V'`, and the columns should also be *exactly* named like
+  this. The `AccNo` column contains the properties' names. Then users
+  should explicitly specify these properties with these names in the
+  argument `props`. See the examples below for a demonstration. The
+  default value for `customprops` is `NULL`.
+
+## Value
+
+A length `length(props) * nlag` named vector.
+
+## Note
+
+For this descriptor type, users need to intelligently evaluate the
+underlying details of the descriptors provided, instead of using this
+function with their data blindly. It would be wise to use some negative
+and positive control comparisons where relevant to help guide
+interpretation of the results.
+
+## References
+
+AAindex: Amino acid index database.
+<https://www.genome.jp/dbget/aaindex.html>
+
+Feng, Z.P. and Zhang, C.T. (2000) Prediction of membrane protein types
+based on the hydrophobic index of amino acids. *Journal of Protein
+Chemistry*, 19, 269-275.
+
+Horne, D.S. (1988) Prediction of protein helix content from an
+autocorrelation analysis of sequence hydrophobicities. *Biopolymers*,
+27, 451-477.
+
+Sokal, R.R. and Thomson, B.A. (2006) Population structure inferred by
+local spatial autocorrelation: an usage from an Amerindian tribal
+population. *American Journal of Physical Anthropology*, 129, 121-131.
+
+## See also
+
+See [`extractMoran`](https://nanx.me/protr/reference/extractMoran.md)
+and [`extractGeary`](https://nanx.me/protr/reference/extractGeary.md)
+for Moran autocorrelation descriptors and Geary autocorrelation
+descriptors.
+
+## Author
+
+Nan Xiao \<<https://nanx.me>\>
+
+## Examples
+
+``` r
+x <- readFASTA(system.file("protseq/P00750.fasta", package = "protr"))[[1]]
+extractMoreauBroto(x)
+#>  CIDH920105.lag1  CIDH920105.lag2  CIDH920105.lag3  CIDH920105.lag4 
+#>     0.0815732133    -0.0160648174    -0.0159829904    -0.0257390382 
+#>  CIDH920105.lag5  CIDH920105.lag6  CIDH920105.lag7  CIDH920105.lag8 
+#>     0.0790586315    -0.0427715642    -0.0363208474     0.0240872979 
+#>  CIDH920105.lag9 CIDH920105.lag10 CIDH920105.lag11 CIDH920105.lag12 
+#>    -0.0052739581     0.0522747633     0.0821700727     0.0054199194 
+#> CIDH920105.lag13 CIDH920105.lag14 CIDH920105.lag15 CIDH920105.lag16 
+#>     0.0832920420     0.0048105844     0.0018724459    -0.0015314949 
+#> CIDH920105.lag17 CIDH920105.lag18 CIDH920105.lag19 CIDH920105.lag20 
+#>    -0.0119172298     0.0711615515     0.0334731970     0.0268827371 
+#> CIDH920105.lag21 CIDH920105.lag22 CIDH920105.lag23 CIDH920105.lag24 
+#>     0.0730754025     0.1152727902     0.0415178971    -0.0270259935 
+#> CIDH920105.lag25 CIDH920105.lag26 CIDH920105.lag27 CIDH920105.lag28 
+#>     0.0334773885    -0.0032452554     0.0781170097    -0.0281773044 
+#> CIDH920105.lag29 CIDH920105.lag30  BHAR880101.lag1  BHAR880101.lag2 
+#>     0.0466958316     0.0205844229     0.0527401854     0.0308047839 
+#>  BHAR880101.lag3  BHAR880101.lag4  BHAR880101.lag5  BHAR880101.lag6 
+#>     0.0371704765    -0.0589937709     0.0706417797    -0.0891924896 
+#>  BHAR880101.lag7  BHAR880101.lag8  BHAR880101.lag9 BHAR880101.lag10 
+#>    -0.0250116770     0.0772066744     0.0004128900     0.1204805000 
+#> BHAR880101.lag11 BHAR880101.lag12 BHAR880101.lag13 BHAR880101.lag14 
+#>     0.0509849257     0.0201691686     0.0995728530     0.0300147455 
+#> BHAR880101.lag15 BHAR880101.lag16 BHAR880101.lag17 BHAR880101.lag18 
+#>     0.0498042465     0.0583394457     0.0163037586    -0.0238273902 
+#> BHAR880101.lag19 BHAR880101.lag20 BHAR880101.lag21 BHAR880101.lag22 
+#>    -0.0079979442     0.0053454569     0.0168461601     0.1273660714 
+#> BHAR880101.lag23 BHAR880101.lag24 BHAR880101.lag25 BHAR880101.lag26 
+#>     0.0027032426     0.0114257285     0.0361125892     0.0184603852 
+#> BHAR880101.lag27 BHAR880101.lag28 BHAR880101.lag29 BHAR880101.lag30 
+#>     0.1043763864     0.0007239825     0.0785798249     0.0441787732 
+#>  CHAM820101.lag1  CHAM820101.lag2  CHAM820101.lag3  CHAM820101.lag4 
+#>     0.0402914791     0.0509190298     0.0003191642     0.0382348124 
+#>  CHAM820101.lag5  CHAM820101.lag6  CHAM820101.lag7  CHAM820101.lag8 
+#>     0.1115655979     0.0804809766     0.0662847280     0.1043484094 
+#>  CHAM820101.lag9 CHAM820101.lag10 CHAM820101.lag11 CHAM820101.lag12 
+#>     0.0965864268     0.0104393823     0.0771302234     0.0694358265 
+#> CHAM820101.lag13 CHAM820101.lag14 CHAM820101.lag15 CHAM820101.lag16 
+#>     0.1153418895     0.0719840830     0.0815014995     0.0249470985 
+#> CHAM820101.lag17 CHAM820101.lag18 CHAM820101.lag19 CHAM820101.lag20 
+#>    -0.0051303589     0.0955190334     0.0294926740     0.0819546959 
+#> CHAM820101.lag21 CHAM820101.lag22 CHAM820101.lag23 CHAM820101.lag24 
+#>     0.0718091972     0.1585565524     0.0570087108     0.0212347920 
+#> CHAM820101.lag25 CHAM820101.lag26 CHAM820101.lag27 CHAM820101.lag28 
+#>     0.0802680867     0.1027146710     0.0805639966     0.0727280718 
+#> CHAM820101.lag29 CHAM820101.lag30  CHAM820102.lag1  CHAM820102.lag2 
+#>     0.0200935953     0.0792806714     0.0559510874    -0.0371312478 
+#>  CHAM820102.lag3  CHAM820102.lag4  CHAM820102.lag5  CHAM820102.lag6 
+#>    -0.1008389187    -0.0850866949     0.0211270697     0.0144295803 
+#>  CHAM820102.lag7  CHAM820102.lag8  CHAM820102.lag9 CHAM820102.lag10 
+#>    -0.0021463334     0.0448267271    -0.0551462283     0.0393078369 
+#> CHAM820102.lag11 CHAM820102.lag12 CHAM820102.lag13 CHAM820102.lag14 
+#>    -0.0011570548     0.0285952757     0.0868045777    -0.0639745278 
+#> CHAM820102.lag15 CHAM820102.lag16 CHAM820102.lag17 CHAM820102.lag18 
+#>    -0.0218915338    -0.0048382125     0.0142212048     0.0534766640 
+#> CHAM820102.lag19 CHAM820102.lag20 CHAM820102.lag21 CHAM820102.lag22 
+#>    -0.0262550668    -0.0113355899    -0.0145637771    -0.0093101993 
+#> CHAM820102.lag23 CHAM820102.lag24 CHAM820102.lag25 CHAM820102.lag26 
+#>    -0.0501876542    -0.0081765411     0.0240587071    -0.0008479999 
+#> CHAM820102.lag27 CHAM820102.lag28 CHAM820102.lag29 CHAM820102.lag30 
+#>     0.0086116560    -0.0112736518     0.0323259666     0.0820847694 
+#>  CHOC760101.lag1  CHOC760101.lag2  CHOC760101.lag3  CHOC760101.lag4 
+#>     0.0405905922     0.0866513565     0.0036481558     0.0656100854 
+#>  CHOC760101.lag5  CHOC760101.lag6  CHOC760101.lag7  CHOC760101.lag8 
+#>     0.1148283150     0.1242596949     0.1035491193     0.1377445600 
+#>  CHOC760101.lag9 CHOC760101.lag10 CHOC760101.lag11 CHOC760101.lag12 
+#>     0.0992199598     0.0096695768     0.0403935240     0.0728444373 
+#> CHOC760101.lag13 CHOC760101.lag14 CHOC760101.lag15 CHOC760101.lag16 
+#>     0.1157779863     0.1153565887     0.0905431498     0.0554345662 
+#> CHOC760101.lag17 CHOC760101.lag18 CHOC760101.lag19 CHOC760101.lag20 
+#>    -0.0120171188     0.1069421049     0.0524964371     0.0575422719 
+#> CHOC760101.lag21 CHOC760101.lag22 CHOC760101.lag23 CHOC760101.lag24 
+#>     0.1137097443     0.1707042512     0.0798708363     0.0246830976 
+#> CHOC760101.lag25 CHOC760101.lag26 CHOC760101.lag27 CHOC760101.lag28 
+#>     0.0624683513     0.1363579086     0.0657677390     0.0566614434 
+#> CHOC760101.lag29 CHOC760101.lag30  BIGC670101.lag1  BIGC670101.lag2 
+#>     0.0134396647     0.1136908746     0.0482503970     0.0626531682 
+#>  BIGC670101.lag3  BIGC670101.lag4  BIGC670101.lag5  BIGC670101.lag6 
+#>    -0.0221676356     0.0485490385     0.1430184324     0.0927013709 
+#>  BIGC670101.lag7  BIGC670101.lag8  BIGC670101.lag9 BIGC670101.lag10 
+#>     0.1126752687     0.1032724958     0.0830421066     0.0104383234 
+#> BIGC670101.lag11 BIGC670101.lag12 BIGC670101.lag13 BIGC670101.lag14 
+#>     0.0521201046     0.0594031870     0.1170240612     0.0887964883 
+#> BIGC670101.lag15 BIGC670101.lag16 BIGC670101.lag17 BIGC670101.lag18 
+#>     0.0705042458     0.0446771931    -0.0163190393     0.1217130911 
+#> BIGC670101.lag19 BIGC670101.lag20 BIGC670101.lag21 BIGC670101.lag22 
+#>     0.0419479405     0.0980426282     0.1048455726     0.1765216872 
+#> BIGC670101.lag23 BIGC670101.lag24 BIGC670101.lag25 BIGC670101.lag26 
+#>     0.0700049458     0.0153129973     0.0714880053     0.1065325614 
+#> BIGC670101.lag27 BIGC670101.lag28 BIGC670101.lag29 BIGC670101.lag30 
+#>     0.0603040957     0.0579595967     0.0160958309     0.1018004242 
+#>  CHAM810101.lag1  CHAM810101.lag2  CHAM810101.lag3  CHAM810101.lag4 
+#>     0.0336582619     0.0768816461    -0.0599788818    -0.0165980568 
+#>  CHAM810101.lag5  CHAM810101.lag6  CHAM810101.lag7  CHAM810101.lag8 
+#>     0.0429718281     0.0673389846     0.0421045405     0.0984370308 
+#>  CHAM810101.lag9 CHAM810101.lag10 CHAM810101.lag11 CHAM810101.lag12 
+#>    -0.0107870954     0.0022714240    -0.0498852163     0.0300882395 
+#> CHAM810101.lag13 CHAM810101.lag14 CHAM810101.lag15 CHAM810101.lag16 
+#>     0.0387472582     0.1221498843     0.0832547010     0.0495440126 
+#> CHAM810101.lag17 CHAM810101.lag18 CHAM810101.lag19 CHAM810101.lag20 
+#>    -0.0150392658     0.0433233262    -0.0514696899    -0.0041985660 
+#> CHAM810101.lag21 CHAM810101.lag22 CHAM810101.lag23 CHAM810101.lag24 
+#>     0.1509675378     0.1431415671     0.0568977126     0.0208331387 
+#> CHAM810101.lag25 CHAM810101.lag26 CHAM810101.lag27 CHAM810101.lag28 
+#>     0.0126989347     0.0758494612    -0.0090505328    -0.0025842330 
+#> CHAM810101.lag29 CHAM810101.lag30  DAYM780201.lag1  DAYM780201.lag2 
+#>     0.1207908561     0.1097271517     0.0353752476    -0.0528898399 
+#>  DAYM780201.lag3  DAYM780201.lag4  DAYM780201.lag5  DAYM780201.lag6 
+#>    -0.0330341277    -0.1065893925     0.0311981960    -0.0418778271 
+#>  DAYM780201.lag7  DAYM780201.lag8  DAYM780201.lag9 DAYM780201.lag10 
+#>    -0.1089904972     0.0852394910     0.0953896503     0.0332684150 
+#> DAYM780201.lag11 DAYM780201.lag12 DAYM780201.lag13 DAYM780201.lag14 
+#>    -0.0282342477    -0.0230859056     0.0393831567    -0.0317302547 
+#> DAYM780201.lag15 DAYM780201.lag16 DAYM780201.lag17 DAYM780201.lag18 
+#>    -0.0141572674    -0.0803954072     0.0023218905     0.0828153550 
+#> DAYM780201.lag19 DAYM780201.lag20 DAYM780201.lag21 DAYM780201.lag22 
+#>     0.0526402680    -0.0115232021     0.0300182536     0.0124926089 
+#> DAYM780201.lag23 DAYM780201.lag24 DAYM780201.lag25 DAYM780201.lag26 
+#>     0.0041585424     0.0529190142    -0.0857070549    -0.0411108131 
+#> DAYM780201.lag27 DAYM780201.lag28 DAYM780201.lag29 DAYM780201.lag30 
+#>     0.0101342845     0.0543171778     0.0530046312    -0.0434996151 
+
+myprops <- data.frame(
+  AccNo = c("MyProp1", "MyProp2", "MyProp3"),
+  A = c(0.62, -0.5, 15), R = c(-2.53, 3, 101),
+  N = c(-0.78, 0.2, 58), D = c(-0.9, 3, 59),
+  C = c(0.29, -1, 47), E = c(-0.74, 3, 73),
+  Q = c(-0.85, 0.2, 72), G = c(0.48, 0, 1),
+  H = c(-0.4, -0.5, 82), I = c(1.38, -1.8, 57),
+  L = c(1.06, -1.8, 57), K = c(-1.5, 3, 73),
+  M = c(0.64, -1.3, 75), F = c(1.19, -2.5, 91),
+  P = c(0.12, 0, 42), S = c(-0.18, 0.3, 31),
+  T = c(-0.05, -0.4, 45), W = c(0.81, -3.4, 130),
+  Y = c(0.26, -2.3, 107), V = c(1.08, -1.5, 43)
+)
+
+# Use 4 properties in the AAindex database, and 3 cutomized properties
+extractMoreauBroto(
+  x,
+  customprops = myprops,
+  props = c(
+    "CIDH920105", "BHAR880101",
+    "CHAM820101", "CHAM820102",
+    "MyProp1", "MyProp2", "MyProp3"
+  )
+)
+#>  CIDH920105.lag1  CIDH920105.lag2  CIDH920105.lag3  CIDH920105.lag4 
+#>     0.0815732133    -0.0160648174    -0.0159829904    -0.0257390382 
+#>  CIDH920105.lag5  CIDH920105.lag6  CIDH920105.lag7  CIDH920105.lag8 
+#>     0.0790586315    -0.0427715642    -0.0363208474     0.0240872979 
+#>  CIDH920105.lag9 CIDH920105.lag10 CIDH920105.lag11 CIDH920105.lag12 
+#>    -0.0052739581     0.0522747633     0.0821700727     0.0054199194 
+#> CIDH920105.lag13 CIDH920105.lag14 CIDH920105.lag15 CIDH920105.lag16 
+#>     0.0832920420     0.0048105844     0.0018724459    -0.0015314949 
+#> CIDH920105.lag17 CIDH920105.lag18 CIDH920105.lag19 CIDH920105.lag20 
+#>    -0.0119172298     0.0711615515     0.0334731970     0.0268827371 
+#> CIDH920105.lag21 CIDH920105.lag22 CIDH920105.lag23 CIDH920105.lag24 
+#>     0.0730754025     0.1152727902     0.0415178971    -0.0270259935 
+#> CIDH920105.lag25 CIDH920105.lag26 CIDH920105.lag27 CIDH920105.lag28 
+#>     0.0334773885    -0.0032452554     0.0781170097    -0.0281773044 
+#> CIDH920105.lag29 CIDH920105.lag30  BHAR880101.lag1  BHAR880101.lag2 
+#>     0.0466958316     0.0205844229     0.0527401854     0.0308047839 
+#>  BHAR880101.lag3  BHAR880101.lag4  BHAR880101.lag5  BHAR880101.lag6 
+#>     0.0371704765    -0.0589937709     0.0706417797    -0.0891924896 
+#>  BHAR880101.lag7  BHAR880101.lag8  BHAR880101.lag9 BHAR880101.lag10 
+#>    -0.0250116770     0.0772066744     0.0004128900     0.1204805000 
+#> BHAR880101.lag11 BHAR880101.lag12 BHAR880101.lag13 BHAR880101.lag14 
+#>     0.0509849257     0.0201691686     0.0995728530     0.0300147455 
+#> BHAR880101.lag15 BHAR880101.lag16 BHAR880101.lag17 BHAR880101.lag18 
+#>     0.0498042465     0.0583394457     0.0163037586    -0.0238273902 
+#> BHAR880101.lag19 BHAR880101.lag20 BHAR880101.lag21 BHAR880101.lag22 
+#>    -0.0079979442     0.0053454569     0.0168461601     0.1273660714 
+#> BHAR880101.lag23 BHAR880101.lag24 BHAR880101.lag25 BHAR880101.lag26 
+#>     0.0027032426     0.0114257285     0.0361125892     0.0184603852 
+#> BHAR880101.lag27 BHAR880101.lag28 BHAR880101.lag29 BHAR880101.lag30 
+#>     0.1043763864     0.0007239825     0.0785798249     0.0441787732 
+#>  CHAM820101.lag1  CHAM820101.lag2  CHAM820101.lag3  CHAM820101.lag4 
+#>     0.0402914791     0.0509190298     0.0003191642     0.0382348124 
+#>  CHAM820101.lag5  CHAM820101.lag6  CHAM820101.lag7  CHAM820101.lag8 
+#>     0.1115655979     0.0804809766     0.0662847280     0.1043484094 
+#>  CHAM820101.lag9 CHAM820101.lag10 CHAM820101.lag11 CHAM820101.lag12 
+#>     0.0965864268     0.0104393823     0.0771302234     0.0694358265 
+#> CHAM820101.lag13 CHAM820101.lag14 CHAM820101.lag15 CHAM820101.lag16 
+#>     0.1153418895     0.0719840830     0.0815014995     0.0249470985 
+#> CHAM820101.lag17 CHAM820101.lag18 CHAM820101.lag19 CHAM820101.lag20 
+#>    -0.0051303589     0.0955190334     0.0294926740     0.0819546959 
+#> CHAM820101.lag21 CHAM820101.lag22 CHAM820101.lag23 CHAM820101.lag24 
+#>     0.0718091972     0.1585565524     0.0570087108     0.0212347920 
+#> CHAM820101.lag25 CHAM820101.lag26 CHAM820101.lag27 CHAM820101.lag28 
+#>     0.0802680867     0.1027146710     0.0805639966     0.0727280718 
+#> CHAM820101.lag29 CHAM820101.lag30  CHAM820102.lag1  CHAM820102.lag2 
+#>     0.0200935953     0.0792806714     0.0559510874    -0.0371312478 
+#>  CHAM820102.lag3  CHAM820102.lag4  CHAM820102.lag5  CHAM820102.lag6 
+#>    -0.1008389187    -0.0850866949     0.0211270697     0.0144295803 
+#>  CHAM820102.lag7  CHAM820102.lag8  CHAM820102.lag9 CHAM820102.lag10 
+#>    -0.0021463334     0.0448267271    -0.0551462283     0.0393078369 
+#> CHAM820102.lag11 CHAM820102.lag12 CHAM820102.lag13 CHAM820102.lag14 
+#>    -0.0011570548     0.0285952757     0.0868045777    -0.0639745278 
+#> CHAM820102.lag15 CHAM820102.lag16 CHAM820102.lag17 CHAM820102.lag18 
+#>    -0.0218915338    -0.0048382125     0.0142212048     0.0534766640 
+#> CHAM820102.lag19 CHAM820102.lag20 CHAM820102.lag21 CHAM820102.lag22 
+#>    -0.0262550668    -0.0113355899    -0.0145637771    -0.0093101993 
+#> CHAM820102.lag23 CHAM820102.lag24 CHAM820102.lag25 CHAM820102.lag26 
+#>    -0.0501876542    -0.0081765411     0.0240587071    -0.0008479999 
+#> CHAM820102.lag27 CHAM820102.lag28 CHAM820102.lag29 CHAM820102.lag30 
+#>     0.0086116560    -0.0112736518     0.0323259666     0.0820847694 
+#>     MyProp1.lag1     MyProp1.lag2     MyProp1.lag3     MyProp1.lag4 
+#>     0.0044703600    -0.0062870562     0.0238983984    -0.0225055650 
+#>     MyProp1.lag5     MyProp1.lag6     MyProp1.lag7     MyProp1.lag8 
+#>     0.0359522081    -0.0293415657    -0.0003415486    -0.0383751505 
+#>     MyProp1.lag9    MyProp1.lag10    MyProp1.lag11    MyProp1.lag12 
+#>    -0.0596607723     0.0593640172     0.0021474999    -0.0188810821 
+#>    MyProp1.lag13    MyProp1.lag14    MyProp1.lag15    MyProp1.lag16 
+#>     0.0347042328     0.0160458722    -0.0063777545     0.0007508700 
+#>    MyProp1.lag17    MyProp1.lag18    MyProp1.lag19    MyProp1.lag20 
+#>     0.0098366107    -0.0063966647     0.0013069791    -0.0060794657 
+#>    MyProp1.lag21    MyProp1.lag22    MyProp1.lag23    MyProp1.lag24 
+#>    -0.0137947448     0.0650001814     0.0515679170    -0.0506629238 
+#>    MyProp1.lag25    MyProp1.lag26    MyProp1.lag27    MyProp1.lag28 
+#>    -0.0812591660     0.0176890750     0.1060161122    -0.0221568848 
+#>    MyProp1.lag29    MyProp1.lag30     MyProp2.lag1     MyProp2.lag2 
+#>     0.0282438495     0.0064671140     0.0208782973    -0.0037336821 
+#>     MyProp2.lag3     MyProp2.lag4     MyProp2.lag5     MyProp2.lag6 
+#>     0.0150621746    -0.0091463744     0.0299448440    -0.1000107313 
+#>     MyProp2.lag7     MyProp2.lag8     MyProp2.lag9    MyProp2.lag10 
+#>     0.0148834680    -0.0392566567    -0.0316636784     0.0733266390 
+#>    MyProp2.lag11    MyProp2.lag12    MyProp2.lag13    MyProp2.lag14 
+#>     0.0177036265    -0.0407358905     0.0888243864    -0.0192174917 
+#>    MyProp2.lag15    MyProp2.lag16    MyProp2.lag17    MyProp2.lag18 
+#>    -0.0732603101     0.0505562954     0.0501883082     0.0411547225 
+#>    MyProp2.lag19    MyProp2.lag20    MyProp2.lag21    MyProp2.lag22 
+#>    -0.0181081995     0.0189373131     0.0335191062     0.0665704789 
+#>    MyProp2.lag23    MyProp2.lag24    MyProp2.lag25    MyProp2.lag26 
+#>     0.0504420064    -0.0209850009    -0.0528398494    -0.0248597624 
+#>    MyProp2.lag27    MyProp2.lag28    MyProp2.lag29    MyProp2.lag30 
+#>     0.0939819284    -0.0511342544     0.0419470721     0.0295519453 
+#>     MyProp3.lag1     MyProp3.lag2     MyProp3.lag3     MyProp3.lag4 
+#>     0.0380138522     0.0817347645     0.0020858615     0.0464667040 
+#>     MyProp3.lag5     MyProp3.lag6     MyProp3.lag7     MyProp3.lag8 
+#>     0.0745941879     0.1161696079     0.0614526579     0.1252245170 
+#>     MyProp3.lag9    MyProp3.lag10    MyProp3.lag11    MyProp3.lag12 
+#>     0.0841520240     0.0018526934     0.0513201993     0.0832451504 
+#>    MyProp3.lag13    MyProp3.lag14    MyProp3.lag15    MyProp3.lag16 
+#>     0.1201162611     0.0962498001     0.0912496828     0.0450522732 
+#>    MyProp3.lag17    MyProp3.lag18    MyProp3.lag19    MyProp3.lag20 
+#>    -0.0062935347     0.0879765120     0.0352935615     0.0590100552 
+#>    MyProp3.lag21    MyProp3.lag22    MyProp3.lag23    MyProp3.lag24 
+#>     0.0831494802     0.1332005140     0.0559335161     0.0209136707 
+#>    MyProp3.lag25    MyProp3.lag26    MyProp3.lag27    MyProp3.lag28 
+#>     0.0619541130     0.1396376353     0.0692199238     0.0510072380 
+#>    MyProp3.lag29    MyProp3.lag30 
+#>     0.0156022768     0.0897408498 
+```
