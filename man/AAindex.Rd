@@ -7,8 +7,8 @@
 for 20 Amino Acids}
 \description{
 The data was extracted from the AAindex1 database ver 9.1
-(\url{https://www.genome.jp/ftp/db/community/aaindex/old/ver9.1/aaindex1})
-as of November, 2012 (data last modified on 2006-08-14).
+(\url{https://www.genome.jp/ftp/db/community/aaindex/old/ver9.1/aaindex1},
+data last modified on 2014-03-07).
 }
 \details{
 With this dataset, users can investigate each property's accession number

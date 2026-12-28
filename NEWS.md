@@ -1,3 +1,17 @@
+# protr (development version)
+
+## Bug fixes
+
+- Fixed the `D` value of `MONM990201` in `AAindex` (`data/AAindex.rda`) and
+  `inst/sysdata/AAidx.csv` from `15` to `1.5` by regenerating both files from
+  the AAindex1 ver 9.1 file, last modified on 2014-03-07
+  (thanks, @Nezhinskiy, #65, #67).
+
+## Maintenance
+
+- Added `data-raw/aaindex.R` to extract and rebuild `data/AAindex.rda` and
+  `inst/sysdata/AAidx.csv` from the upstream file using base R (#67).
+
 # protr 1.7-5
 
 ## Maintenance
